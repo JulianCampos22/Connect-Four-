@@ -21,11 +21,15 @@ from config import (
     PESO_COLUMNA,
     ROJO,
     VACIO,
+)
+from ia_dyv import (
     VENTANAS,
     VENTANAS_CRUCE,
     VENTANAS_VERTICALES,
+    OponenteIA,
+    evaluar_region,
+    puntuar_ventana,
 )
-from ia_dyv import OponenteIA
 from juego import EstadoJuego, Juego
 from tablero import Tablero
 
@@ -58,7 +62,7 @@ class TestConfiguracionYParticion(unittest.TestCase):
             69,
         )
 
-    def _evaluar_lineal(self, tablero: Tablero, ia: OponenteIA, jugador: int) -> int:
+    def _evaluar_lineal(self, tablero: Tablero, jugador: int) -> int:
         """Referencia lineal que suma las 69 ventanas y el bono PESO_COLUMNA sin particion."""
         rival = ROJO if jugador == AMARILLO else AMARILLO
         total = 0
@@ -67,12 +71,11 @@ class TestConfiguracionYParticion(unittest.TestCase):
             rivales = sum(1 for f in range(FILAS) if tablero.grid[f][c] == rival)
             total += PESO_COLUMNA[c] * (propias - rivales)
         for v in VENTANAS:
-            total += ia.puntuar_ventana(tablero, v, jugador)
+            total += puntuar_ventana(tablero, v, jugador)
         return total
 
     def test_evaluar_region_equivale_a_suma_lineal(self) -> None:
         """Valida que evaluar_region(0, 6) devuelve el mismo resultado exacto que la suma lineal."""
-        ia = OponenteIA(jugador=AMARILLO, dificultad="Media")
         secuencias = [
             [],
             [3],
@@ -88,8 +91,8 @@ class TestConfiguracionYParticion(unittest.TestCase):
                 turno = AMARILLO if turno == ROJO else ROJO
 
             for jugador in (AMARILLO, ROJO):
-                dyv = ia.evaluar_region(tablero, 0, COLUMNAS - 1, jugador)
-                lineal = self._evaluar_lineal(tablero, ia, jugador)
+                dyv = evaluar_region(tablero, 0, COLUMNAS - 1, jugador)
+                lineal = self._evaluar_lineal(tablero, jugador)
                 self.assertEqual(dyv, lineal)
 
 
@@ -288,7 +291,7 @@ class TestOponenteIA(unittest.TestCase):
 
     def test_urgencia_ganar_en_un_turno(self) -> None:
         """Comprueba que la IA toma una victoria inmediata en los tres niveles."""
-        for dif in ("Fácil", "Media", "Difícil"):
+        for dif in ("facil", "media", "dificil"):
             tablero = Tablero()
             for c in (0, 1, 2):
                 tablero.soltar_ficha(c, AMARILLO)
@@ -297,7 +300,7 @@ class TestOponenteIA(unittest.TestCase):
 
     def test_urgencia_bloquear_derrota_en_un_turno(self) -> None:
         """Comprueba que la IA bloquea una derrota inmediata en los tres niveles."""
-        for dif in ("Fácil", "Media", "Difícil"):
+        for dif in ("facil", "media", "dificil"):
             tablero = Tablero()
             for c in (1, 2, 3):
                 tablero.soltar_ficha(c, ROJO)
@@ -315,7 +318,7 @@ class TestOponenteIA(unittest.TestCase):
         alturas_antes = list(tablero.alturas)
         historial_antes = list(tablero.historial)
 
-        for dif in ("Fácil", "Media", "Difícil"):
+        for dif in ("facil", "media", "dificil"):
             ia = OponenteIA(jugador=AMARILLO, dificultad=dif)
             col = ia.elegir_movimiento(tablero)
             self.assertIn(col, tablero.movimientos_validos())
@@ -330,3 +333,4 @@ class TestOponenteIA(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
