@@ -1,3 +1,6 @@
+# Team Number: Team 3
+# Game Name: Connect Four
+# Students: Julian David Campos Alvarado, Juan Camilo Mora Barrera, Ivan Andres Peñaloza Quintero
 """
 En este archivo está la parte de la IA: cómo evalúa el tablero y cómo decide
 en qué columna jugar.

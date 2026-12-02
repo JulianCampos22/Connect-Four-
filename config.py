@@ -1,3 +1,6 @@
+# Team Number: Team 3
+# Game Name: Connect Four
+# Students: Julian David Campos Alvarado, Juan Camilo Mora Barrera, Ivan Andres Peñaloza Quintero
 """
 config.py - Constantes compartidas por todos los modulos.
 
