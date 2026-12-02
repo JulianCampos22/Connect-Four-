@@ -37,10 +37,10 @@ The codebase is decoupled into three independent layers (Game Logic, AI Opponent
 
 ```text
 connect_four_dyv/
-├── config.py        # Global constants and precomputation of the 69 windows & partitions
+├── config.py        # Global constants, shared colors, and player helper
 ├── tablero.py       # Board class: 6x7 grid, O(1) gravity (heights), O(1) undo stack (history)
 ├── juego.py         # Game class, GameState enum, turn management, scoreboard, and edge cases
-├── ia_dyv.py        # OpponentAI: Divide & Conquer region evaluation, move selection & difficulties
+├── ia_dyv.py        # OpponentAI: 69-window partition, Divide & Conquer evaluation & difficulties
 ├── ui_pygame.py     # Pygame 900x700 UI: main menu, board rendering, drop animation, HUD & overlays
 ├── main.py          # Entry point and main event loop
 └── tests.py         # Unit tests for board rules, O(1) operations, and AI evaluation consistency
@@ -95,4 +95,5 @@ Verify board mechanics, edge cases, and Divide & Conquer evaluation accuracy:
 ```bash
 python -m unittest tests.py -v
 ```
-````[cite: 1, 2, 4, 8, 9, 15, 16, 17, 19, 20, 21, 23, 37]
+
+
