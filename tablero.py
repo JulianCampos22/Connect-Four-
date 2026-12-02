@@ -140,3 +140,12 @@ class Tablero:
                         ganadoras.append(celda)
 
         return ganadoras
+
+    def puede_ganar(self, c: int, jugador: int) -> bool:
+        """Simula soltar una ficha en `c` y verifica si `jugador` gana de inmediato."""
+        f = self.soltar_ficha(c, jugador)
+        if f == -1:
+            return False
+        gana = self.hay_cuatro_en_linea(f, c)
+        self.deshacer()
+        return gana
