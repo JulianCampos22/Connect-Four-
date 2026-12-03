@@ -69,6 +69,16 @@ class Tablero:
         return len(self.historial) == FILAS * COLUMNAS
 
     # ------------------------------------------------------------- deteccion de victoria
+    def puede_ganar(self, c: int, jugador: int) -> bool:
+        """Indica si `jugador` ganaria al soltar una ficha en la columna `c`."""
+        f = self.soltar_ficha(c, jugador)
+        if f == -1:
+            return False
+
+        gana = self.hay_cuatro_en_linea(f, c)
+        self.deshacer()
+        return gana
+
     def contar(self, f: int, c: int, df: int, dc: int, jugador: int) -> int:
         """Cuenta fichas consecutivas iguales a `jugador` avanzando desde `(f + df, c + dc)`."""
         cuenta = 0
